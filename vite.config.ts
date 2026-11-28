@@ -6,7 +6,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 export default defineConfig(() => {
   const single = process.env.SINGLE === '1';
   return {
-    base: './',
+    // GitHub Pages 项目站点需要 /xiyou-ranch/；本地开发和单文件 html 仍用相对路径
+    base: process.env.GITHUB_PAGES === '1' ? '/xiyou-ranch/' : './',
     plugins: single ? [viteSingleFile()] : [],
     build: {
       outDir: single ? 'web-build-single' : 'web-build',
