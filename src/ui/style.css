@@ -92,3 +92,55 @@ button.ghost { background: rgba(255,255,255,.12); color: var(--paper); box-shado
 .ok { color: var(--green); } .bad { color: var(--red); }
 .small { font-size: 12px; opacity: .75; text-align: center; margin-top: 8px; }
 @media (min-width: 700px) { #app { height: min(100dvh, 900px); margin-top: calc((100dvh - min(100dvh, 900px)) / 2); border-radius: 18px; } }
+
+/* ---------- 标题 / 规则页（轻量西游氛围，不含外部资源） ---------- */
+.home, .rules {
+  height: 100%; display: flex; flex-direction: column; align-items: center;
+  position: relative; overflow: hidden; padding: 28px 22px 20px;
+  background:
+    radial-gradient(ellipse at 50% -10%, #8a3e1c 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, #3a2218 0%, transparent 40%),
+    linear-gradient(#2e160e 0%, #1a100c 55%, #24160f 100%);
+  color: var(--paper);
+}
+.home-cloud { position: absolute; font-size: 42px; opacity: .22; pointer-events: none; line-height: 1; }
+.home-cloud.c1 { top: 8%; left: 6%; font-size: 56px; }
+.home-cloud.c2 { top: 16%; right: 4%; font-size: 36px; }
+.home-cloud.c3 { bottom: 22%; left: 10%; font-size: 28px; opacity: .15; }
+.home-mtn { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none;
+  background:
+    linear-gradient(transparent, #140c08 80%),
+    radial-gradient(ellipse at 20% 120%, #3a2a18 0 42%, transparent 43%),
+    radial-gradient(ellipse at 55% 130%, #2a1c10 0 50%, transparent 51%),
+    radial-gradient(ellipse at 85% 120%, #3d2614 0 40%, transparent 41%);
+}
+.home-mark { width: 46px; height: 46px; border: 2px solid #c43c2c; color: #c43c2c; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 900; font-size: 15px; letter-spacing: 1px; line-height: 1.1; text-align: center;
+  transform: rotate(-12deg); margin-bottom: 10px; box-shadow: 0 0 0 3px rgba(196,60,44,.15); background: rgba(196,60,44,.08); }
+.home-title { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: clamp(44px, 13vw, 60px); font-weight: 900; letter-spacing: .18em; margin: 0 0 6px .18em;
+  color: #f3d178; text-shadow: 0 1px 0 #fff4c8, 0 -1px 0 #8a4a10, 2px 3px 0 #6b2e08, 0 12px 22px rgba(0,0,0,.5);
+  line-height: 1.15; }
+.home-sub { letter-spacing: .22em; font-size: 14px; color: #efd7a0; opacity: .9; margin-bottom: 4px; }
+.home-line { font-size: 12px; color: #c9a36a; letter-spacing: .12em; margin-bottom: 36px; }
+.home-acts { width: min(100%, 280px); display: flex; flex-direction: column; gap: 12px; z-index: 1; }
+.home-btn { width: 100%; font-size: 20px; padding: 13px 16px; border-radius: 12px; letter-spacing: .3em;
+  text-indent: .3em; background: linear-gradient(#e8b23a, #c47a14); color: #fff; box-shadow: 0 3px 0 #7a4308, 0 8px 18px rgba(0,0,0,.35); }
+.home-btn.alt { background: transparent; color: #f3d178; box-shadow: inset 0 0 0 2px #c9a36a; letter-spacing: .2em; text-indent: .2em; }
+.home-btn.alt:active { box-shadow: inset 0 0 0 2px #c9a36a; }
+.home-foot { margin-top: auto; font-size: 11px; color: #9a7a4a; letter-spacing: .08em; z-index: 1; }
+
+.rules { align-items: stretch; padding: 16px 14px 14px; }
+.rules-sheet { flex: 1; min-height: 0; overflow-y: auto; background: var(--paper); color: var(--ink);
+  border-radius: 14px; padding: 16px 16px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.45), inset 0 0 0 3px #c9a36a;
+  position: relative; z-index: 1; }
+.rules-sheet h1 { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 22px; letter-spacing: .16em; text-align: center; margin: 0 0 2px; color: #8a2a16; }
+.rules-sheet .sub { margin-bottom: 10px; }
+.rules-sheet h3 { margin: 12px 0 4px; font-size: 14px; color: #8a2a16; border-left: 3px solid #c43c2c; padding-left: 8px; }
+.rules-sheet p, .rules-sheet li { font-size: 13px; line-height: 1.55; margin: 0 0 6px; }
+.rules-sheet ol, .rules-sheet ul { margin: 0 0 4px; padding-left: 1.2em; }
+.rules-back { width: 100%; margin-top: 12px; z-index: 1; font-size: 16px; letter-spacing: .2em; text-indent: .2em;
+  background: linear-gradient(#e8b23a, #c47a14); }
+.setup-back { width: 100%; margin-top: 8px; background: #8b7a55; }

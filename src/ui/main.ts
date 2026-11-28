@@ -37,12 +37,54 @@ function unitView(u: NonNullable<State['grid'][number]>) {
   return { name: d.name, emoji: d.emoji, disguised: false, faction: d.faction };
 }
 
-function renderStart() {
+function renderHome() {
+  app.innerHTML = `
+  <div class="home">
+    <div class="home-cloud c1">☁️</div>
+    <div class="home-cloud c2">☁️</div>
+    <div class="home-cloud c3">☁️</div>
+    <div class="home-mark">土地<br>公</div>
+    <h1 class="home-title">西游牧场</h1>
+    <div class="home-sub">土地公上任记</div>
+    <div class="home-line">替神佛攒香火 · 九章八十一难</div>
+    <div class="home-acts">
+      <button class="home-btn" data-act="goto-setup">开始</button>
+      <button class="home-btn alt" data-act="rules">规则介绍</button>
+    </div>
+    <div class="home-foot">原型 v0.1 · 第一章</div>
+    <div class="home-mtn"></div>
+  </div>`;
+}
+
+function renderRules() {
+  app.innerHTML = `
+  <div class="rules">
+    <div class="rules-sheet">
+      <h1>规则介绍</h1>
+      <div class="sub">土地公替神佛攒香火，走完取经路上的一难又一难。</div>
+      <h3>每天怎么玩</h3>
+      <p>每天从 3 个单位里选 1 个，放入牧场的格子（观音坐镇时是 4 选 1）。格子上亮起的数字，是放入后全场当天香火产出的变化。</p>
+      <p>放入后自动结算：按从左到右、从上到下的顺序，相邻（上下左右）的单位会互相加成、繁殖或捕食。</p>
+      <h3>上贡与通关</h3>
+      <p>每一难共 4 天，第 4 天结束要缴够香火。缴得起就进商店，缴不起则取经失败。缴够 9 难，第一章通关。</p>
+      <p>第 9 难会出现「六贼」：每天盯住一格，那格当天不产出。</p>
+      <h3>开局选择</h3>
+      <p>选一位护法神仙，带来整局效果；再选阵营——凡人、猴族固定入局，另从妖兽、龙族里选 1 个。牌库只出这 3 个阵营的单位。</p>
+      <h3>商店、化缘与仙丹</h3>
+      <p>渡劫成功后可买阵营之魂、新地块、福地、仙丹和法宝，增强后面的产出。</p>
+      <p>不想放人时可以「化缘」，当天直接获得 3 香火。</p>
+      <p>仙丹开局有 5 颗。每 5 颗在上贡后产生 1 香火利息（上限 10）。也可花 5 颗把不想要的单位送走。刷新三选一要花香火，费用从 2 起、每次加 1。</p>
+    </div>
+    <button class="rules-back" data-act="home">返回</button>
+  </div>`;
+}
+
+function renderSetup() {
   const hasSave = !!loadSave();
   app.innerHTML = `
   <div class="overlay"><div class="panel">
-    <h1>🏔️ 西游牧场</h1>
-    <div class="sub">土地公上任记 · 替神佛攒香火 · 九章八十一难<br/>（原型 v0.1 · 第一章）</div>
+    <h1>🏔️ 开局准备</h1>
+    <div class="sub">土地公上任记 · 替神佛攒香火 · 第一章</div>
     <h3>① 请哪位护法神仙坐镇？</h3>
     <div class="opts">${GUARDIANS.map((g) => `<div class="opt ${setup.guardian === g.id ? 'on' : ''}" data-g="${g.id}"><b>${g.emoji} ${g.name}</b>${g.desc}</div>`).join('')}</div>
     <h3>② 本局阵营（凡人、猴族固定 + 再选 1 个）</h3>
@@ -55,12 +97,13 @@ function renderStart() {
     <div class="opts" style="grid-template-columns:repeat(3,1fr)">${DIFFICULTIES.map((d) => `<div class="opt ${setup.difficulty === d.id ? 'on' : ''}" data-d="${d.id}"><b>${d.name}</b>上贡 ×${d.mult}</div>`).join('')}</div>
     <button class="go" data-act="start">开始第一章</button>
     ${hasSave ? '<button class="go ghost" style="background:#8b7a55" data-act="continue">继续上次的牧场</button>' : ''}
+    <button class="go setup-back" data-act="home">返回首页</button>
     <div class="small">每天从 3 个单位里选 1 个放进牧场，相邻的单位会互相加成。<br/>每难 ${DAYS_PER_STAGE} 天，末日要缴够香火，缴不起就取经失败。</div>
   </div></div>`;
 }
 
 function renderGame() {
-  if (!s) return renderStart();
+  if (!s) return renderHome();
   const need = stageNeed(s, s.stage);
   const gold = displayGold ?? s.gold;
   const pct = Math.min(100, Math.round((gold / need) * 100));
@@ -230,21 +273,24 @@ app.addEventListener('click', async (ev) => {
   const el = ev.target as HTMLElement;
   if (animating) { skipAnim = true; return; }
   const g = el.closest('[data-g]') as HTMLElement | null;
-  if (g) { setup.guardian = g.dataset.g!; return renderStart(); }
+  if (g) { setup.guardian = g.dataset.g!; return renderSetup(); }
   const f = el.closest('[data-f]') as HTMLElement | null;
-  if (f) { setup.faction = f.dataset.f as FactionId; return renderStart(); }
+  if (f) { setup.faction = f.dataset.f as FactionId; return renderSetup(); }
   const d = el.closest('[data-d]') as HTMLElement | null;
-  if (d) { setup.difficulty = d.dataset.d as DifficultyId; return renderStart(); }
+  if (d) { setup.difficulty = d.dataset.d as DifficultyId; return renderSetup(); }
 
   const btn = el.closest('[data-act]') as HTMLElement | null;
   const a = btn?.dataset.act;
+  if (a === 'home') { renderHome(); return; }
+  if (a === 'rules') { renderRules(); return; }
+  if (a === 'goto-setup') { renderSetup(); return; }
   if (a === 'start') { startRun(); return; }
   if (a === 'continue') { s = loadSave(); selOffer = selCell = null; tribute = null; renderGame(); return; }
   if (a === 'again' && s) { startRun(); return; }
   if (a === 'menu' || a === 'menu2') {
     if (a === 'menu' && !confirm('放弃当前这局，回主菜单？')) return;
     if (a === 'menu') { try { localStorage.removeItem(SAVE_KEY); } catch { /* */ } }
-    s = null; renderStart(); return;
+    s = null; renderHome(); return;
   }
   if (!s) return;
   if (a === 'tribute-next') { tribute = null; save(); renderGame(); return; }
@@ -299,4 +345,4 @@ function startRun() {
   },
 };
 
-renderStart();
+renderHome();
