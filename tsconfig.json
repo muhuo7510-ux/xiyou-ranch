@@ -8,7 +8,7 @@
     "noUnusedParameters": true,
     "lib": ["ES2020", "DOM"],
     "skipLibCheck": true,
-    "types": []
+    "types": ["node", "vite/client"]
   },
   "include": ["src", "tests", "scripts"]
 }
